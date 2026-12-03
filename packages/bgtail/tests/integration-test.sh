@@ -17,7 +17,8 @@ LOG_FILE="${TEST_LOG:-/tmp/bgtail-test-debug.log}"
 exec 1> >(tee -a "${LOG_FILE}")
 exec 2>&1
 
-log() {
+log()
+{
   local timestamp
   timestamp=$(date -u +%H:%M:%S)
   echo "[${timestamp}] ${*}"
@@ -31,14 +32,16 @@ NC='\033[0m' # No Color
 TESTS_PASSED=0
 TESTS_FAILED=0
 
-pass() {
+pass()
+{
   local test_name="$1"
   echo -e "${GREEN}✓${NC} ${test_name}"
   TESTS_PASSED=$((TESTS_PASSED + 1))
   log "PASS: ${test_name}"
 }
 
-fail() {
+fail()
+{
   local test_name="$1"
   local message="${2:-}"
   echo -e "${RED}✗${NC} ${test_name}"
@@ -50,7 +53,8 @@ fail() {
   log "FAIL: ${test_name} - ${message}"
 }
 
-require_cmd() {
+require_cmd()
+{
   local cmd="$1"
   if ! command -v "${cmd}" >/dev/null 2>&1
   then
@@ -63,7 +67,8 @@ require_cmd() {
 # Required by spec: install editable tool globally, then ensure bgtail --version matches
 # bgtail <semver>.dev+d<YYYYMMDD> with YYYYMMDD derived from current git HEAD commit date.
 
-testSyncVersion() {
+testSyncVersion()
+{
   echo "=== TestSyncVersion: uv tool install -e . ==="
   log "TestSyncVersion: begin"
 
@@ -112,7 +117,8 @@ echo
 
 testSyncVersion
 
-testStartAndReconnect() {
+testStartAndReconnect()
+{
   local test_name="testStartAndReconnect"
   log "${test_name}: begin"
 
@@ -155,7 +161,7 @@ testStartAndReconnect() {
   local reconn
   reconn=$(${BGTAIL} --reconnect "${id}")
 
-  if ! printf "%s" "${reconn}" | grep -q "^DONE$"
+  if ! grep -q "^DONE$" <<<"${reconn}"
   then
     fail "${test_name}" "Reconnect output did not include DONE: ${reconn}"
     return

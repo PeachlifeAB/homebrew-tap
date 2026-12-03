@@ -54,7 +54,8 @@ class Bgtail < Formula
       assert_equal 0, $CHILD_STATUS.exitstatus
 
       log = Dir[testpath/"log/bgtail/*.log"].first
-      refute_nil log, "bgtail started no job: #{(testpath/"bgtail.err").read}"
+      err = (testpath/"bgtail.err").read
+      refute_nil log, "bgtail started no job: #{err}"
       assert_equal marker, File.read(log).strip
     ensure
       begin
